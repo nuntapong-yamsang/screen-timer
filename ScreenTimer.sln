@@ -1,0 +1,42 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenTimer.Core", "src\ScreenTimer.Core\ScreenTimer.Core.csproj", "{11111111-1111-1111-1111-111111111111}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenTimer.Core.Tests", "tests\ScreenTimer.Core.Tests\ScreenTimer.Core.Tests.csproj", "{22222222-2222-2222-2222-222222222222}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9B8F35CB-9A57-4EAA-8A6E-39C5A70F1078}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenTimer.Windows", "src\ScreenTimer.Windows\ScreenTimer.Windows.csproj", "{CAF132EC-6AE0-4EC3-887E-276DD9849325}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenTimer.App", "src\ScreenTimer.App\ScreenTimer.App.csproj", "{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{11111111-1111-1111-1111-111111111111}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11111111-1111-1111-1111-111111111111}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11111111-1111-1111-1111-111111111111}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11111111-1111-1111-1111-111111111111}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22222222-2222-2222-2222-222222222222}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22222222-2222-2222-2222-222222222222}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22222222-2222-2222-2222-222222222222}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22222222-2222-2222-2222-222222222222}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CAF132EC-6AE0-4EC3-887E-276DD9849325}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CAF132EC-6AE0-4EC3-887E-276DD9849325}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CAF132EC-6AE0-4EC3-887E-276DD9849325}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CAF132EC-6AE0-4EC3-887E-276DD9849325}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CAF132EC-6AE0-4EC3-887E-276DD9849325} = {9B8F35CB-9A57-4EAA-8A6E-39C5A70F1078}
+		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094} = {9B8F35CB-9A57-4EAA-8A6E-39C5A70F1078}
+	EndGlobalSection
+EndGlobal

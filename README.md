@@ -106,4 +106,4 @@ Requires the .NET 8 SDK.
 ```bash
 dotnet test
 ```
-# screen-timer
+
