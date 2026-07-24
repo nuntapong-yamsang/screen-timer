@@ -51,6 +51,7 @@ internal sealed class SettingsWindow : Window
 
     private ManifestoSettings _manifesto;
     private MeetingSchedule _meetings;
+    private readonly bool _timerEnabled;
 
     public SettingsWindow(AppSettings current, bool autoStartEnabled)
     {
@@ -62,6 +63,7 @@ internal sealed class SettingsWindow : Window
 
         _manifesto = current.Manifesto;
         _meetings = current.Meetings;
+        _timerEnabled = current.TimerEnabled;
 
         // --- Timer tab ---
         _screenMinutes = new NumericUpDown { Minimum = 1, Maximum = 600, Increment = 5, Value = (decimal)current.Timer.ScreenLimit.TotalMinutes };
@@ -356,6 +358,7 @@ internal sealed class SettingsWindow : Window
             },
             Manifesto = manifesto,
             AutoStartOnLogin = _autoStart.IsChecked ?? true,
+            TimerEnabled = _timerEnabled,
             Meetings = _meetings,
             Email = BuildEmail(),
         };

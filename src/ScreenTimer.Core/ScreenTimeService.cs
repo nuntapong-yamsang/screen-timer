@@ -6,8 +6,9 @@ namespace ScreenTimer.Core;
 /// <param name="Remaining">Time left before the screen locks.</param>
 /// <param name="IsOverBudget">True once the budget is fully consumed.</param>
 /// <param name="InMeeting">True when a meeting block is currently active (budget paused, no lock).</param>
+/// <param name="Enabled">False when the timer has been switched off by the user.</param>
 public readonly record struct ScreenTimeStatus(
-    SessionPhase Phase, TimeSpan Used, TimeSpan Remaining, bool IsOverBudget, bool InMeeting);
+    SessionPhase Phase, TimeSpan Used, TimeSpan Remaining, bool IsOverBudget, bool InMeeting, bool Enabled);
 
 /// <summary>
 /// Orchestrates the whole runtime: it drives the <see cref="ScreenTimeEngine"/> from a clock and the
@@ -82,7 +83,11 @@ public sealed class ScreenTimeService : IDisposable
     /// <summary>Current status snapshot.</summary>
     public ScreenTimeStatus Status => new(
         _engine.State.Phase, _engine.State.UsedScreen, _engine.Remaining, _engine.IsOverBudget,
-        _settings.Meetings.IsActiveAt(_clock.Now));
+        _settings.TimerEnabled && _settings.Meetings.IsActiveAt(_clock.Now),
+        _settings.TimerEnabled);
+
+    /// <summary>Whether the timer is currently enabled.</summary>
+    public bool IsEnabled => _settings.TimerEnabled;
 
     /// <summary>Begins listening to OS session events. Call once at startup.</summary>
     public void Start()
@@ -102,6 +107,15 @@ public sealed class ScreenTimeService : IDisposable
     public void Poll()
     {
         DateTimeOffset now = _clock.Now;
+
+        // When the timer is switched off, advance time without counting it and do nothing else.
+        if (!_settings.TimerEnabled)
+        {
+            _engine.Idle(now);
+            _stateStore.Save(_engine.State);
+            RaiseStatus();
+            return;
+        }
 
         // Drop one-off meetings that have ended, and let the host persist the change.
         MeetingSchedule pruned = _settings.Meetings.Prune(now);
@@ -133,6 +147,22 @@ public sealed class ScreenTimeService : IDisposable
     /// the lock prompt. The resulting OS lock event drives the rest/recovery phase.
     /// </summary>
     public void Lock() => _controller.Lock();
+
+    /// <summary>
+    /// Turns the timer on or off. While off, nothing is counted, warned, or locked. Re-enabling
+    /// resumes from the current budget without billing the paused period. Persisted via
+    /// <see cref="SettingsChanged"/>.
+    /// </summary>
+    public void SetEnabled(bool enabled)
+    {
+        if (_settings.TimerEnabled == enabled)
+            return;
+
+        _settings = _settings with { TimerEnabled = enabled };
+        _engine.Idle(_clock.Now); // reset the tick baseline so the paused gap isn't counted
+        SettingsChanged?.Invoke(_settings);
+        RaiseStatus();
+    }
 
     /// <summary>
     /// Replaces the current settings (e.g. after the user edits durations or the manifesto). The

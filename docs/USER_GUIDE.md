@@ -36,6 +36,7 @@ Right-click for the menu:
 |------|--------------|
 | *(status line)* | Current state at a glance |
 | **Show countdown…** | Opens the countdown window (see below) |
+| **Disable timer / Enable timer** | Turns the timer off or on (see below) |
 | **Settings…** | Opens settings |
 | **Exit** | Quits the app |
 
@@ -47,8 +48,15 @@ Right-click for the menu:
 
 Shows a live, once-per-second countdown of your remaining screen time, the current phase
 (*Screen time remaining* / *Resting — recovering* / *Meeting in progress — timer paused* /
-*Over budget*), a usage bar, and how many minutes you've used out of your limit. There's a
-**Settings…** button for quick access.
+*Over budget* / *Timer disabled*), a usage bar, and how many minutes you've used out of your limit.
+There's a **Disable timer / Enable timer** button and a **Settings…** button.
+
+### Disabling the timer
+Click **Disable timer** (in the countdown window or the tray menu) to switch the timer off
+completely — no screen time is counted, and no warnings or locks happen. The status shows
+*Disabled*. Click **Enable timer** to turn it back on; it resumes from where it left off (the
+disabled period isn't counted). This choice is remembered across restarts, so if you disable it,
+remember to re-enable it later.
 
 ---
 

@@ -26,6 +26,7 @@ internal sealed class TrayController : IDisposable
 
     private TrayIcon? _trayIcon;
     private NativeMenuItem? _statusItem;
+    private NativeMenuItem? _toggleItem;
     private SettingsWindow? _settingsWindow;
     private StatusWindow? _statusWindow;
     private LockPromptWindow? _lockPromptWindow;
@@ -75,6 +76,9 @@ internal sealed class TrayController : IDisposable
         var countdownItem = new NativeMenuItem("Show countdown…");
         countdownItem.Click += (_, _) => ShowStatusWindow();
 
+        _toggleItem = new NativeMenuItem(_service.IsEnabled ? "Disable timer" : "Enable timer");
+        _toggleItem.Click += (_, _) => ToggleEnabled();
+
         var settingsItem = new NativeMenuItem("Settings…");
         settingsItem.Click += (_, _) => ShowSettings();
 
@@ -85,6 +89,7 @@ internal sealed class TrayController : IDisposable
         menu.Items.Add(_statusItem);
         menu.Items.Add(new NativeMenuItemSeparator());
         menu.Items.Add(countdownItem);
+        menu.Items.Add(_toggleItem);
         menu.Items.Add(settingsItem);
         menu.Items.Add(exitItem);
 
@@ -107,19 +112,28 @@ internal sealed class TrayController : IDisposable
 
     private void OnStatusChanged(ScreenTimeStatus status)
     {
-        string text = status.InMeeting
-            ? "In meeting — paused"
-            : status.Phase == SessionPhase.Resting
-                ? "Resting…"
-                : status.IsOverBudget
-                    ? "Over budget — take a break"
-                    : $"{Math.Max(0, (int)Math.Ceiling(status.Remaining.TotalMinutes))} min left";
+        string text = !status.Enabled
+            ? "Disabled"
+            : status.InMeeting
+                ? "In meeting — paused"
+                : status.Phase == SessionPhase.Resting
+                    ? "Resting…"
+                    : status.IsOverBudget
+                        ? "Over budget — take a break"
+                        : $"{Math.Max(0, (int)Math.Ceiling(status.Remaining.TotalMinutes))} min left";
 
         if (_statusItem is not null)
             _statusItem.Header = text;
+        if (_toggleItem is not null)
+            _toggleItem.Header = status.Enabled ? "Disable timer" : "Enable timer";
         if (_trayIcon is not null)
             _trayIcon.ToolTipText = $"Screen Timer — {text}";
         _statusWindow?.Update(status, _service.Settings.Timer.ScreenLimit);
+    }
+
+    private void ToggleEnabled()
+    {
+        _service.SetEnabled(!_service.IsEnabled);
     }
 
     private void ShowLockPrompt(string manifesto)
@@ -145,6 +159,7 @@ internal sealed class TrayController : IDisposable
 
         _statusWindow = new StatusWindow(_service.Status, _service.Settings.Timer.ScreenLimit);
         _statusWindow.OpenSettingsRequested += ShowSettings;
+        _statusWindow.ToggleEnabledRequested += ToggleEnabled;
         _statusWindow.Closed += (_, _) => _statusWindow = null;
         _statusWindow.Show();
     }

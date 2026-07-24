@@ -16,9 +16,13 @@ internal sealed class StatusWindow : Window
     private readonly TextBlock _countdown;
     private readonly TextBlock _detail;
     private readonly ProgressBar _bar;
+    private readonly Button _toggleButton;
 
     /// <summary>Raised when the user clicks the Settings button.</summary>
     public event Action? OpenSettingsRequested;
+
+    /// <summary>Raised when the user clicks the enable/disable button.</summary>
+    public event Action? ToggleEnabledRequested;
 
     public StatusWindow(ScreenTimeStatus initial, TimeSpan screenLimit)
     {
@@ -33,6 +37,9 @@ internal sealed class StatusWindow : Window
         _detail = new TextBlock { FontSize = 12, Opacity = 0.6, HorizontalAlignment = HorizontalAlignment.Center };
         _bar = new ProgressBar { Minimum = 0, Maximum = 100, Height = 8 };
 
+        _toggleButton = new Button { HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
+        _toggleButton.Click += (_, _) => ToggleEnabledRequested?.Invoke();
+
         var settingsButton = new Button { Content = "Settings…", HorizontalAlignment = HorizontalAlignment.Center };
         settingsButton.Click += (_, _) => OpenSettingsRequested?.Invoke();
 
@@ -40,7 +47,7 @@ internal sealed class StatusWindow : Window
         {
             Margin = new Thickness(24),
             Spacing = 12,
-            Children = { _phase, _countdown, _bar, _detail, settingsButton },
+            Children = { _phase, _countdown, _bar, _detail, _toggleButton, settingsButton },
         };
 
         Update(initial, screenLimit);
@@ -48,6 +55,22 @@ internal sealed class StatusWindow : Window
 
     public void Update(ScreenTimeStatus status, TimeSpan screenLimit)
     {
+        _toggleButton.Content = status.Enabled ? "Disable timer" : "Enable timer";
+
+        if (!status.Enabled)
+        {
+            _phase.Text = "Timer disabled";
+            _phase.Foreground = Brushes.Gray;
+            _countdown.Text = Format(status.Remaining);
+            _countdown.Opacity = 0.5;
+            double limitOff = screenLimit.TotalMinutes;
+            _bar.Value = limitOff <= 0 ? 0 : Math.Clamp(status.Used.TotalMinutes / limitOff * 100.0, 0, 100);
+            _detail.Text = "Paused — not counting screen time";
+            return;
+        }
+
+        _countdown.Opacity = 1.0;
+
         if (status.InMeeting)
         {
             _phase.Text = "Meeting in progress — timer paused";

@@ -16,6 +16,12 @@ public sealed record AppSettings
     /// <summary>Whether the app launches automatically at login (original spec #3).</summary>
     public bool AutoStartOnLogin { get; init; } = true;
 
+    /// <summary>
+    /// Master on/off switch. When false the timer is paused entirely — no screen time is counted, no
+    /// warnings or locks fire — until the user re-enables it.
+    /// </summary>
+    public bool TimerEnabled { get; init; } = true;
+
     /// <summary>Meeting blocks during which the screen is never locked (no-lock windows).</summary>
     public MeetingSchedule Meetings { get; init; } = MeetingSchedule.Empty;
 

@@ -19,3 +19,9 @@ Thumbs.db
 
 # Claude
 .claude/
+
+# Secrets — never commit (public repo)
+.env
+deploy/.env
+**/appsettings.*.local.json
+*.pfx

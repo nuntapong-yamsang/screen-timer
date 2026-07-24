@@ -63,6 +63,7 @@ internal sealed class JsonSettingsStore : ISettingsStore
         public List<string> Manifestos { get; set; } = new();
         public string SelectedManifesto { get; set; } = string.Empty;
         public bool AutoStartOnLogin { get; set; }
+        public bool TimerEnabled { get; set; } = true;
         public List<MeetingDto> Meetings { get; set; } = new();
         public EmailDto Email { get; set; } = new();
 
@@ -74,6 +75,7 @@ internal sealed class JsonSettingsStore : ISettingsStore
             Manifestos = new List<string>(s.Manifesto.Options),
             SelectedManifesto = s.Manifesto.Selected,
             AutoStartOnLogin = s.AutoStartOnLogin,
+            TimerEnabled = s.TimerEnabled,
             Meetings = s.Meetings.Blocks.Select(MeetingDto.From).ToList(),
             Email = EmailDto.From(s.Email),
         };
@@ -99,6 +101,7 @@ internal sealed class JsonSettingsStore : ISettingsStore
                 },
                 Manifesto = manifesto,
                 AutoStartOnLogin = AutoStartOnLogin,
+                TimerEnabled = TimerEnabled,
                 Meetings = new MeetingSchedule { Blocks = Meetings.Select(m => m.ToBlock()).ToList() },
                 Email = Email.ToSettings(),
             };

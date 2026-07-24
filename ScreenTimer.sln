@@ -12,6 +12,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenTimer.Windows", "src\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenTimer.App", "src\ScreenTimer.App\ScreenTimer.App.csproj", "{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenTimer.Contracts", "src\ScreenTimer.Contracts\ScreenTimer.Contracts.csproj", "{1099B67B-F58E-4D5A-902D-BD3F5FFCAD4D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScreenTimer.Server", "src\ScreenTimer.Server\ScreenTimer.Server.csproj", "{6F406BBF-6192-430E-91C0-BB5D6E5CAE03}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -34,9 +38,19 @@ Global
 		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1099B67B-F58E-4D5A-902D-BD3F5FFCAD4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1099B67B-F58E-4D5A-902D-BD3F5FFCAD4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1099B67B-F58E-4D5A-902D-BD3F5FFCAD4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1099B67B-F58E-4D5A-902D-BD3F5FFCAD4D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F406BBF-6192-430E-91C0-BB5D6E5CAE03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F406BBF-6192-430E-91C0-BB5D6E5CAE03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F406BBF-6192-430E-91C0-BB5D6E5CAE03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F406BBF-6192-430E-91C0-BB5D6E5CAE03}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{CAF132EC-6AE0-4EC3-887E-276DD9849325} = {9B8F35CB-9A57-4EAA-8A6E-39C5A70F1078}
 		{4831071B-3C1F-46E0-9A9B-DCB3E71F6094} = {9B8F35CB-9A57-4EAA-8A6E-39C5A70F1078}
+		{1099B67B-F58E-4D5A-902D-BD3F5FFCAD4D} = {9B8F35CB-9A57-4EAA-8A6E-39C5A70F1078}
+		{6F406BBF-6192-430E-91C0-BB5D6E5CAE03} = {9B8F35CB-9A57-4EAA-8A6E-39C5A70F1078}
 	EndGlobalSection
 EndGlobal

@@ -138,6 +138,17 @@ public sealed class ScreenTimeEngine
     }
 
     /// <summary>
+    /// Advances the clock without accumulating screen time or recovering — used while the timer is
+    /// disabled, so the paused period is never billed against (or credited to) the budget. Still
+    /// applies the daily reset.
+    /// </summary>
+    public void Idle(DateTimeOffset now)
+    {
+        ApplyDailyReset(now);
+        State.LastTick = now;
+    }
+
+    /// <summary>
     /// Records that the session has been locked. Captures any active time accrued since the last
     /// tick, then enters the resting phase. Calling this while already resting is a no-op.
     /// </summary>
